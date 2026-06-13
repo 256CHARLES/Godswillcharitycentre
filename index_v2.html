@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>God's Will Charity Centre — Giving Hope, Building Futures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --navy:#0D2B45; --teal:#1A7A6E; --teal-lt:#E8F5F3;
+      --gold:#D4943A; --gold-lt:#FDF3E3; --cream:#FAFAF7;
+      --white:#FFFFFF; --gray-1:#F4F4F0; --gray-2:#E5E5DF;
+      --gray-4:#9A9990; --gray-7:#3D3D38; --text:#1C1C1A;
+      --radius:12px; --radius-lg:20px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;color:var(--text);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:700;line-height:1.15}
+    h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;line-height:1.25}
+    h3{font-size:1.1rem;font-weight:600}
+    p{font-size:1rem;color:var(--gray-7)}
+    .wrap{width:min(1160px,92%);margin:0 auto}
+    section{padding:96px 0}
+
+    /* BUTTONS */
+    .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--white);padding:14px 32px;border-radius:40px;font-size:.95rem;font-weight:600;letter-spacing:.02em;transition:background .2s,transform .15s,box-shadow .2s;border:none;cursor:pointer}
+    .btn-primary:hover{background:#B8792E;transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,148,58,.35)}
+    .btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--white);padding:13px 30px;border-radius:40px;font-size:.95rem;font-weight:500;border:1.5px solid rgba(255,255,255,.6);transition:border-color .2s,background .2s;cursor:pointer}
+    .btn-outline:hover{border-color:var(--white);background:rgba(255,255,255,.12)}
+    .btn-teal{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--white);padding:14px 32px;border-radius:40px;font-size:.95rem;font-weight:600;border:none;cursor:pointer;transition:background .2s,transform .15s}
+    .btn-teal:hover{background:#155F56;transform:translateY(-2px)}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(13,43,69,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--white);display:flex;align-items:center;gap:10px}
+    .nav-logo-mark{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--white);font-weight:700;flex-shrink:0}
+    .nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+    .nav-links a{color:rgba(255,255,255,.8);font-size:.86rem;font-weight:400;padding:8px 11px;border-radius:8px;transition:color .2s,background .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--white);background:rgba(255,255,255,.08)}
+    .nav-cta{margin-left:12px}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;color:white;font-size:1.3rem}
+    .nav-mobile{display:none;flex-direction:column;background:rgba(13,43,69,.98);border-top:1px solid rgba(255,255,255,.08)}
+    .nav-mobile.open{display:flex}
+    .nav-mobile a{color:rgba(255,255,255,.8);padding:14px 24px;font-size:1rem;border-bottom:1px solid rgba(255,255,255,.06)}
+
+    /* STICKY DONATE BAR */
+    .sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:700;background:var(--navy);border-top:2px solid var(--gold);padding:12px 0;transform:translateY(100%);transition:transform .35s ease}
+    .sticky-bar.show{transform:translateY(0)}
+    .sticky-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .sticky-msg{color:rgba(255,255,255,.8);font-size:.9rem}
+    .sticky-msg strong{color:var(--gold)}
+
+    /* WHATSAPP FLOAT */
+    .wa-float{position:fixed;bottom:88px;right:28px;z-index:800;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 6px 20px rgba(37,211,102,.45);transition:transform .2s}
+    .wa-float:hover{transform:scale(1.1)}
+
+    /* HERO */
+    #hero{min-height:100vh;background:linear-gradient(to bottom,rgba(13,43,69,.75) 0%,rgba(13,43,69,.55) 60%,rgba(13,43,69,.85) 100%),url('images/WhatsApp Image 2025-10-05 at 20.09.44.jpeg') center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;padding-top:68px;color:var(--white)}
+    .hero-inner{padding:80px 0}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(212,148,58,.2);border:1px solid rgba(212,148,58,.4);color:#F5C87A;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:40px;margin-bottom:28px}
+    .hero-inner h1{color:var(--white);max-width:720px;margin-bottom:20px}
+    .hero-lead{font-size:1.15rem;color:rgba(255,255,255,.82);max-width:560px;margin-bottom:40px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .hero-stats{display:flex;gap:48px;margin-top:72px;padding-top:48px;border-top:1px solid rgba(255,255,255,.15);flex-wrap:wrap}
+    .hero-stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--white);line-height:1}
+    .hero-stat-label{font-size:.85rem;color:rgba(255,255,255,.65);margin-top:4px}
+
+    /* SEC HEADERS */
+    .sec-eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:12px;display:block}
+    .sec-title{color:var(--navy);margin-bottom:16px}
+    .sec-sub{color:var(--gray-4);max-width:560px;font-size:1.05rem}
+    .sec-header{margin-bottom:56px}
+    .sec-header.center{text-align:center}
+    .sec-header.center .sec-sub{margin:0 auto}
+    .divider-bar{width:48px;height:4px;background:var(--gold);border-radius:2px;margin:16px 0 0}
+    .sec-header.center .divider-bar{margin:16px auto 0}
+
+    /* ABOUT */
+    #about{background:var(--white)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+    .about-img-wrap{position:relative}
+    .about-img-wrap img{width:100%;height:460px;object-fit:cover;border-radius:var(--radius-lg)}
+    .about-badge{position:absolute;bottom:-24px;right:-24px;background:var(--navy);color:var(--white);padding:20px 28px;border-radius:var(--radius);text-align:center;box-shadow:0 16px 40px rgba(13,43,69,.25)}
+    .about-badge-num{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;color:var(--gold)}
+    .about-badge-txt{font-size:.8rem;color:rgba(255,255,255,.7);margin-top:2px}
+    .about-text p{margin-bottom:18px;line-height:1.8}
+    .about-pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+    .pillar{background:var(--gray-1);border-radius:var(--radius);padding:18px 20px;display:flex;align-items:flex-start;gap:12px}
+    .pillar-icon{color:var(--teal);font-size:1.2rem;margin-top:2px;flex-shrink:0}
+    .pillar-label{font-size:.9rem;font-weight:600;color:var(--navy)}
+    .pillar-sub{font-size:.82rem;color:var(--gray-4);margin-top:2px}
+
+    /* IMPACT STRIP */
+    #impact{background:var(--navy);padding:64px 0}
+    .impact-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+    .impact-item{text-align:center;padding:0 32px}
+    .impact-item+.impact-item{border-left:1px solid rgba(255,255,255,.12)}
+    .impact-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold)}
+    .impact-lbl{font-size:.88rem;color:rgba(255,255,255,.6);margin-top:6px}
+
+    /* PROGRAMS */
+    #programs{background:var(--gray-1)}
+    .programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .program-card{background:var(--white);border-radius:var(--radius-lg);overflow:hidden;transition:transform .25s,box-shadow .25s}
+    .program-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.1)}
+    .program-card-img{height:220px;overflow:hidden}
+    .program-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .program-card:hover .program-card-img img{transform:scale(1.06)}
+    .program-card-body{padding:28px}
+    .program-tag{display:inline-block;font-size:.73rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--teal-lt);padding:4px 10px;border-radius:4px;margin-bottom:12px}
+    .program-card-body h3{color:var(--navy);margin-bottom:10px;font-size:1.15rem}
+    .program-card-body p{font-size:.93rem}
+
+    /* ── NEW: FUNDRAISING PROGRESS ── */
+    #funding{background:var(--white);padding:72px 0}
+    .fund-box{background:var(--navy);border-radius:var(--radius-lg);padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .fund-lbl{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:8px}
+    .fund-raised{font-family:'Playfair Display',serif;font-size:3.4rem;font-weight:700;color:var(--gold);line-height:1}
+    .fund-goal{font-size:.95rem;color:rgba(255,255,255,.5);margin-top:8px}
+    .fund-track{background:rgba(255,255,255,.1);border-radius:40px;height:14px;margin:24px 0 10px;overflow:hidden}
+    .fund-fill{height:100%;border-radius:40px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width 1.6s ease}
+    .fund-pct-txt{font-size:.85rem;color:rgba(255,255,255,.55)}
+    .fund-mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+    .fund-mini{background:rgba(255,255,255,.07);border-radius:var(--radius);padding:18px;text-align:center}
+    .fund-mini-n{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold)}
+    .fund-mini-l{font-size:.78rem;color:rgba(255,255,255,.5);margin-top:4px}
+    .fund-right p{color:rgba(255,255,255,.7);line-height:1.8;margin:16px 0 28px}
+
+    /* ── NEW: WHERE MONEY GOES ── */
+    #breakdown{background:var(--gold-lt);padding:80px 0}
+    .breakdown-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+    .bcard{background:var(--white);border-radius:var(--radius-lg);padding:32px 24px;text-align:center;transition:transform .25s,box-shadow .25s}
+    .bcard:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
+    .bcard-icon{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+    .ico-green{background:var(--teal-lt);color:var(--teal)}
+    .ico-blue{background:#EEF2FF;color:#4F46E5}
+    .ico-gold{background:var(--gold-lt);color:var(--gold)}
+    .ico-navy{background:#E8EDF3;color:var(--navy)}
+    .bcard-pct{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--navy)}
+    .bcard-label{font-size:.88rem;color:var(--gray-4);margin-top:6px}
+    .bcard-bar{height:5px;border-radius:3px;margin-top:18px}
+
+    /* DONATE */
+    #donate{background:var(--teal);color:var(--white)}
+    #donate .sec-eyebrow{color:rgba(255,255,255,.6)}
+    #donate .sec-title{color:var(--white)}
+    #donate .sec-sub{color:rgba(255,255,255,.7)}
+    #donate .divider-bar{background:var(--gold)}
+    .donate-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+    .donate-amounts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+    .donate-card{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:24px 20px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;display:block;color:inherit}
+    .donate-card:hover{background:rgba(255,255,255,.18);border-color:var(--gold);transform:translateY(-3px)}
+    .donate-card-amount{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold)}
+    .donate-card-desc{font-size:.85rem;color:rgba(255,255,255,.75);margin-top:6px}
+    .donate-card-note{font-size:.78rem;color:rgba(255,255,255,.4);margin-top:6px}
+    .bank-box{background:rgba(0,0,0,.2);border-radius:var(--radius-lg);padding:32px;border:1px solid rgba(255,255,255,.12)}
+    .bank-box h3{color:var(--white);font-size:1rem;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+    .bank-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.9rem}
+    .bank-row:last-of-type{border-bottom:none}
+    .bank-lbl{color:rgba(255,255,255,.5)}
+    .bank-val{color:var(--white);font-weight:500;text-align:right}
+    .mono{font-family:monospace;font-size:1rem;color:var(--gold);letter-spacing:.05em}
+    .bank-note{font-size:.8rem;color:rgba(255,255,255,.4);margin-top:16px;font-style:italic}
+
+    /* OUTREACH */
+    #outreach{background:var(--white)}
+    .outreach-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+    .outreach-img img{width:100%;height:420px;object-fit:cover;border-radius:var(--radius-lg)}
+    .outreach-text p{margin-bottom:18px;line-height:1.8}
+
+    /* ── NEW: TEAM ── */
+    #team{background:var(--gray-1)}
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .team-card{background:var(--white);border-radius:var(--radius-lg);overflow:hidden;transition:transform .25s,box-shadow .25s;text-align:center}
+    .team-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.09)}
+    .team-img{height:260px;overflow:hidden}
+    .team-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
+    .team-card:hover .team-img img{transform:scale(1.05)}
+    .team-body{padding:28px}
+    .team-name{font-weight:700;color:var(--navy);font-size:1.05rem}
+    .team-role{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);margin-top:5px}
+    .team-bio{font-size:.88rem;color:var(--gray-7);margin-top:12px;line-height:1.75}
+
+    /* ── NEW: PARTNERS ── */
+    #partners{background:var(--white);padding:56px 0}
+    .partners-lbl{text-align:center;font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-4);margin-bottom:32px}
+    .partners-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:36px}
+    .partner{display:flex;align-items:center;gap:9px;color:var(--gray-4);font-size:.88rem;font-weight:600;opacity:.7;transition:opacity .2s,color .2s}
+    .partner:hover{opacity:1;color:var(--teal)}
+    .partner i{font-size:1.3rem}
+
+    /* ── NEW: LEGAL STRIP ── */
+    #legal{background:var(--navy);padding:48px 0}
+    .legal-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+    .legal-lbl{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:10px}
+    .legal-badges{display:flex;flex-wrap:wrap;gap:14px}
+    .legal-badge{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:14px 18px}
+    .legal-badge i{color:var(--gold);font-size:1.1rem;flex-shrink:0}
+    .legal-badge-lbl{font-size:.75rem;color:rgba(255,255,255,.45)}
+    .legal-badge-val{font-size:.88rem;font-weight:600;color:var(--white);margin-top:2px}
+    .legal-verified{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.6);font-size:.85rem}
+    .legal-verified i{color:#4ADE80;font-size:1.2rem}
+
+    /* TESTIMONIALS */
+    #testimonials{background:var(--gold-lt)}
+    .testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .testi-card{background:var(--white);border-radius:var(--radius-lg);padding:36px;position:relative;overflow:hidden;transition:box-shadow .25s}
+    .testi-card:hover{box-shadow:0 20px 40px rgba(0,0,0,.09)}
+    .testi-mark{font-family:'Playfair Display',serif;font-size:5rem;line-height:1;color:var(--gold);opacity:.15;position:absolute;top:16px;left:24px}
+    .testi-text{font-size:1rem;line-height:1.8;color:var(--gray-7);margin-bottom:28px;position:relative;z-index:1}
+    .testi-person{display:flex;align-items:center;gap:14px}
+    .testi-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--gold-lt)}
+    .testi-name{font-weight:600;color:var(--navy);font-size:.95rem}
+    .testi-role{font-size:.82rem;color:var(--gray-4)}
+
+    /* ── NEW: NEWSLETTER ── */
+    #newsletter{background:var(--teal-lt);padding:72px 0}
+    .nl-box{background:var(--white);border-radius:var(--radius-lg);padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;box-shadow:0 8px 32px rgba(0,0,0,.06)}
+    .nl-form{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+    .nl-form input{flex:1;min-width:200px;padding:13px 18px;border:1.5px solid var(--gray-2);border-radius:40px;font-family:'Inter',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s}
+    .nl-form input:focus{border-color:var(--teal)}
+    .nl-note{font-size:.78rem;color:var(--gray-4);margin-top:10px}
+    .nl-success{display:none;margin-top:12px;font-size:.88rem;font-weight:600;color:var(--teal)}
+
+    /* GALLERY */
+    #gallery{background:var(--navy)}
+    #gallery .sec-eyebrow{color:rgba(255,255,255,.5)}
+    #gallery .sec-title{color:var(--white)}
+    #gallery .divider-bar{background:var(--gold)}
+
+    /* CINEMATIC SLIDER */
+    .slider-wrap{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:var(--navy);cursor:grab}
+    .slider-wrap:active{cursor:grabbing}
+    .slides{display:flex;transition:transform .75s cubic-bezier(.77,0,.18,1);will-change:transform}
+    .slide{min-width:100%;position:relative;height:520px;flex-shrink:0}
+    .slide-img{width:100%;height:100%;object-fit:cover;display:block}
+    .slide-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,43,69,.92) 0%,rgba(13,43,69,.3) 55%,rgba(13,43,69,.1) 100%)}
+    .slide-content{position:absolute;bottom:0;left:0;right:0;padding:40px 44px}
+    .slide-tag{display:inline-block;background:var(--gold);color:var(--white);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:4px;margin-bottom:14px}
+    .slide-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:var(--white);margin:0 0 10px;line-height:1.25}
+    .slide-desc{font-size:.93rem;color:rgba(255,255,255,.72);margin:0;max-width:540px;line-height:1.7}
+
+    .slider-btn{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:300;line-height:1;transition:background .2s,border-color .2s,transform .2s;z-index:10}
+    .slider-btn:hover{background:rgba(212,148,58,.75);border-color:var(--gold);transform:translateY(-50%) scale(1.08)}
+    .slider-prev{left:20px}
+    .slider-next{right:20px}
+
+    .slider-dots{position:absolute;bottom:22px;right:44px;display:flex;gap:8px;z-index:10}
+    .sdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);border:none;cursor:pointer;padding:0;transition:background .25s,transform .25s}
+    .sdot.active{background:var(--gold);transform:scale(1.35)}
+
+    .slider-counter{position:absolute;top:20px;right:20px;background:rgba(13,43,69,.65);color:rgba(255,255,255,.7);font-size:.78rem;font-weight:600;padding:6px 14px;border-radius:20px;z-index:10;letter-spacing:.05em}
+
+    .slider-thumbs{display:flex;gap:8px;padding:10px;background:#071e30;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+    .sthumb{flex:1;height:72px;border-radius:8px;overflow:hidden;cursor:pointer;opacity:.4;outline:2px solid transparent;transition:opacity .2s,outline .2s}
+    .sthumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .sthumb.active{opacity:1;outline:2px solid var(--gold)}
+    .sthumb:hover{opacity:.8}
+
+    /* CONTACT */
+    #contact{background:var(--gray-1)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:start}
+    .contact-info-item{display:flex;gap:16px;margin-bottom:28px}
+    .contact-icon{width:44px;height:44px;border-radius:10px;background:var(--teal-lt);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+    .contact-info-lbl{font-size:.8rem;color:var(--gray-4);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+    .contact-info-val{font-weight:500;color:var(--navy);margin-top:4px}
+    .contact-form{background:var(--white);border-radius:var(--radius-lg);padding:40px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .form-group{margin-bottom:20px}
+    label{display:block;font-size:.85rem;font-weight:500;color:var(--gray-7);margin-bottom:6px}
+    input,textarea,select{width:100%;padding:12px 16px;border:1.5px solid var(--gray-2);border-radius:8px;font-family:'Inter',sans-serif;font-size:.95rem;color:var(--text);background:var(--white);outline:none;transition:border-color .2s,box-shadow .2s}
+    input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,122,110,.12)}
+    textarea{resize:vertical;min-height:120px}
+    .form-submit{width:100%;justify-content:center;font-size:1rem;padding:16px;margin-top:8px}
+    .form-success{display:none;margin-top:12px;font-size:.88rem;font-weight:600;color:var(--teal)}
+
+    /* FOOTER */
+    footer{background:var(--navy);color:rgba(255,255,255,.65);padding:64px 0 32px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+    .footer-brand-name{font-family:'Playfair Display',serif;color:var(--white);font-size:1.2rem;margin:16px 0 12px}
+    .footer-brand-desc{font-size:.88rem;line-height:1.7}
+    .footer-socials{display:flex;gap:10px;margin-top:24px}
+    .footer-social{width:38px;height:38px;border-radius:8px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:background .2s,color .2s}
+    .footer-social:hover{background:var(--gold);color:var(--white)}
+    .footer-col-title{color:var(--white);font-size:.9rem;font-weight:600;margin-bottom:20px}
+    .footer-col ul{list-style:none}
+    .footer-col ul li{margin-bottom:10px}
+    .footer-col ul a{font-size:.88rem;color:rgba(255,255,255,.55);transition:color .2s}
+    .footer-col ul a:hover{color:var(--gold)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:.83rem;flex-wrap:wrap;gap:8px}
+
+    /* CHATBOT */
+    .chat-fab{position:fixed;bottom:28px;right:28px;z-index:800;width:56px;height:56px;border-radius:50%;background:var(--teal);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 24px rgba(26,122,110,.4);transition:transform .2s;border:none}
+    .chat-fab:hover{transform:scale(1.08)}
+    .chat-panel{position:fixed;bottom:96px;right:28px;z-index:800;width:340px;background:var(--white);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(16px) scale(.96);transition:opacity .25s,transform .25s}
+    .chat-panel.open{opacity:1;pointer-events:all;transform:none}
+    .chat-head{background:var(--teal);padding:16px;display:flex;justify-content:space-between;align-items:center}
+    .chat-head-info h4{color:var(--white);font-size:.95rem}
+    .chat-online{font-size:.76rem;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:5px;margin-top:2px}
+    .chat-online::before{content:'';width:7px;height:7px;background:#4ADE80;border-radius:50%;display:inline-block}
+    .chat-close-btn{background:none;border:none;color:white;font-size:1.3rem;cursor:pointer}
+    .chat-msgs{flex:1;padding:16px;overflow-y:auto;min-height:200px;max-height:280px;display:flex;flex-direction:column;gap:12px}
+    .chat-msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:.88rem;line-height:1.5}
+    .chat-msg.bot{background:var(--gray-1);align-self:flex-start;border-bottom-left-radius:4px}
+    .chat-msg.user{background:var(--teal);color:white;align-self:flex-end;border-bottom-right-radius:4px}
+    .chat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+    .chip{background:var(--teal-lt);color:var(--teal);padding:6px 14px;border-radius:20px;font-size:.8rem;font-weight:500;cursor:pointer;border:none;transition:background .2s}
+    .chip:hover{background:var(--teal);color:white}
+    .chat-input-row{display:flex;gap:8px;padding:12px;border-top:1px solid var(--gray-2)}
+    .chat-input-row input{flex:1;padding:10px 14px;border:1.5px solid var(--gray-2);border-radius:24px;font-size:.88rem;outline:none}
+    .chat-input-row input:focus{border-color:var(--teal)}
+    .chat-send-btn{width:38px;height:38px;border-radius:50%;background:var(--teal);color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .chat-send-btn:hover{background:#155F56}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+    /* RESPONSIVE */
+    @media(max-width:960px){
+      .about-grid,.donate-wrap,.outreach-grid,.contact-grid,.nl-box,.fund-box{grid-template-columns:1fr;gap:40px}
+      .programs-grid,.team-grid{grid-template-columns:1fr}
+      .testi-grid{grid-template-columns:1fr}
+      .impact-grid{grid-template-columns:repeat(2,1fr)}
+      .impact-item:nth-child(3){border-left:none}
+      .about-badge{right:0;bottom:-16px}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .slide{height:380px}
+      .slide-content{padding:24px 28px}
+      .slider-thumbs{gap:6px;padding:8px}
+      .breakdown-cards{grid-template-columns:repeat(2,1fr)}
+      section{padding:64px 0}
+    }
+    @media(max-width:640px){
+      .nav-links,.nav-cta{display:none}
+      .nav-toggle{display:flex}
+      .impact-grid{grid-template-columns:1fr 1fr}
+      .hero-stats{gap:28px}
+      .form-row{grid-template-columns:1fr}
+      .donate-amounts{grid-template-columns:1fr 1fr}
+      .footer-grid{grid-template-columns:1fr}
+      .footer-bottom{flex-direction:column;text-align:center}
+      .about-pillars{grid-template-columns:1fr}
+      .legal-badges{flex-direction:column}
+      .sticky-inner{flex-direction:column;text-align:center;gap:10px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="wrap nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">GW</div>
+      God's Will Charity Centre
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#outreach">Outreach</a></li>
+      <li><a href="#testimonials">Stories</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#donate" class="btn-primary nav-cta">Donate Now &rarr;</a>
+    <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="nav-mobile wrap" id="navMobile">
+    <a href="#about">About</a>
+    <a href="#programs">Programs</a>
+    <a href="#team">Our Team</a>
+    <a href="#outreach">Outreach</a>
+    <a href="#testimonials">Stories</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#donate">Donate</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ═══ STICKY DONATE BAR ═══ -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="wrap sticky-inner">
+    <p class="sticky-msg">💙 <strong>35+ children</strong> are waiting for your support — every dollar changes a life.</p>
+    <a href="#donate" class="btn-primary" style="padding:10px 24px;font-size:.88rem;white-space:nowrap">Donate Now &rarr;</a>
+  </div>
+</div>
+
+<!-- ═══ WHATSAPP FLOAT ═══ -->
+<a href="https://wa.me/256000000000?text=Hello%2C%20I%27d%20like%20to%20know%20more%20about%20God%27s%20Will%20Charity%20Centre"
+   target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-eyebrow"><i class="fas fa-heart"></i> Faith-Based Orphan Care — Bugiri, Uganda</div>
+    <h1>Every Child Deserves<br>a Home Full of Hope</h1>
+    <p class="hero-lead">God's Will Charity Centre provides loving shelter, quality education, healthcare, and family-style care for orphaned and vulnerable children in Uganda.</p>
+    <div class="hero-actions">
+      <a href="#donate" class="btn-primary">Donate Today &rarr;</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">35+</div><div class="hero-stat-label">Children in our care</div></div>
+      <div><div class="hero-stat-num">2020</div><div class="hero-stat-label">Founded with faith</div></div>
+      <div><div class="hero-stat-num">100%</div><div class="hero-stat-label">In school &amp; thriving</div></div>
+      <div><div class="hero-stat-num">3</div><div class="hero-stat-label">Core programs</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="images/WhatsApp Image 2025-10-05 at 20.12.20.jpeg" alt="Children at God's Will Charity Centre">
+        <div class="about-badge"><div class="about-badge-num">35+</div><div class="about-badge-txt">Children<br>cared for</div></div>
+      </div>
+      <div class="about-text">
+        <span class="sec-eyebrow reveal">Who we are</span>
+        <h2 class="sec-title reveal">A home built on faith, love &amp; purpose</h2>
+        <div class="divider-bar reveal"></div>
+        <p class="reveal" style="margin-top:24px">Founded in 2020, God's Will Charity Centre is a faith-based orphanage providing a loving home, quality education, and holistic care for orphaned and vulnerable children in Uganda.</p>
+        <p class="reveal">We shelter over 35 children — from infants to teenagers — in a family model of care where dedicated house parents nurture each child with individual love and attention.</p>
+        <p class="reveal">We believe every child is a precious gift from God, deserving of love, dignity, and the chance to reach their full potential.</p>
+        <div class="about-pillars reveal">
+          <div class="pillar"><div class="pillar-icon"><i class="fas fa-house-heart"></i></div><div><div class="pillar-label">Safe Home</div><div class="pillar-sub">Family-model living</div></div></div>
+          <div class="pillar"><div class="pillar-icon"><i class="fas fa-book-open"></i></div><div><div class="pillar-label">Education</div><div class="pillar-sub">Every child in school</div></div></div>
+          <div class="pillar"><div class="pillar-icon"><i class="fas fa-stethoscope"></i></div><div><div class="pillar-label">Healthcare</div><div class="pillar-sub">Regular medical care</div></div></div>
+          <div class="pillar"><div class="pillar-icon"><i class="fas fa-hands-praying"></i></div><div><div class="pillar-label">Spiritual Growth</div><div class="pillar-sub">Christian values</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ IMPACT STRIP ═══ -->
+<section id="impact">
+  <div class="wrap">
+    <div class="impact-grid">
+      <div class="impact-item reveal"><div class="impact-num">35+</div><div class="impact-lbl">Children sheltered</div></div>
+      <div class="impact-item reveal d1"><div class="impact-num">100%</div><div class="impact-lbl">School enrollment</div></div>
+      <div class="impact-item reveal d2"><div class="impact-num">3</div><div class="impact-lbl">Core programs</div></div>
+      <div class="impact-item reveal d3"><div class="impact-num">4+</div><div class="impact-lbl">Years of service</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROGRAMS ═══ -->
+<section id="programs">
+  <div class="wrap">
+    <div class="sec-header center">
+      <span class="sec-eyebrow reveal">What we do</span>
+      <h2 class="sec-title reveal">Programs that transform lives</h2>
+      <div class="divider-bar reveal"></div>
+      <p class="sec-sub reveal" style="margin-top:16px">Three pillars of care working together to give every child the complete foundation they need to thrive.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card reveal">
+        <div class="program-card-img"><img src="images/WhatsApp Image 2025-10-05 at 13.31.16.jpeg" alt="Education"></div>
+        <div class="program-card-body"><div class="program-tag">Education</div><h3>Education Support</h3><p>We cover tuition, school supplies, uniforms, and after-school tutoring — ensuring every child not only attends school, but excels.</p></div>
+      </div>
+      <div class="program-card reveal d1">
+        <div class="program-card-img"><img src="images/WhatsApp Image 2025-10-05 at 13.31.18.jpeg" alt="Healthcare"></div>
+        <div class="program-card-body"><div class="program-tag">Healthcare</div><h3>Healthcare Services</h3><p>Regular check-ups, vaccinations, dental care, and nutritional meals — plus mental health and emotional support for every child.</p></div>
+      </div>
+      <div class="program-card reveal d2">
+        <div class="program-card-img"><img src="images/WhatsApp Image 2025-07-05 at 18.55.25.jpeg" alt="Family Living"></div>
+        <div class="program-card-body"><div class="program-tag">Home Life</div><h3>Family Living</h3><p>Not a dormitory — a real home. Dedicated house parents provide personalised care and a warm, stable family environment.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEW: FUNDRAISING PROGRESS ═══ -->
+<section id="funding">
+  <div class="wrap">
+    <div class="fund-box reveal">
+      <div>
+        <div class="fund-lbl">2025 Annual Fundraising Goal</div>
+        <div class="fund-raised">$3,200</div>
+        <div class="fund-goal">raised of <strong style="color:var(--gold)">$10,000</strong> goal</div>
+        <div class="fund-track"><div class="fund-fill" id="fundFill"></div></div>
+        <div class="fund-pct-txt">32% funded — help us reach 100%</div>
+        <div class="fund-mini-stats">
+          <div class="fund-mini"><div class="fund-mini-n">87</div><div class="fund-mini-l">Donors this year</div></div>
+          <div class="fund-mini"><div class="fund-mini-n">$6,800</div><div class="fund-mini-l">Still needed</div></div>
+        </div>
+      </div>
+      <div class="fund-right">
+        <span class="sec-eyebrow" style="color:rgba(255,255,255,.5)">Close the gap</span>
+        <h2 style="color:white;font-size:clamp(1.5rem,2.5vw,2.1rem);margin:12px 0 0">Your gift closes the gap for these children</h2>
+        <p>Every dollar goes directly to food, education, and medical care for our 35+ children. No child should suffer because of a funding shortfall.</p>
+        <a href="http://gofund.me/a344622b" target="_blank" class="btn-primary" style="background:var(--gold)">Give on GoFundMe &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEW: WHERE YOUR MONEY GOES ═══ -->
+<section id="breakdown">
+  <div class="wrap">
+    <div class="sec-header center">
+      <span class="sec-eyebrow reveal">Full transparency</span>
+      <h2 class="sec-title reveal">Where your money goes</h2>
+      <div class="divider-bar reveal"></div>
+      <p class="sec-sub reveal" style="margin-top:16px">We are committed to full accountability. Every donation is used directly for the children in our care.</p>
+    </div>
+    <div class="breakdown-cards">
+      <div class="bcard reveal">
+        <div class="bcard-icon ico-green"><i class="fas fa-utensils"></i></div>
+        <div class="bcard-pct">35%</div>
+        <div class="bcard-label">Food &amp; Nutrition</div>
+        <div class="bcard-bar" style="background:var(--teal);width:35%"></div>
+      </div>
+      <div class="bcard reveal d1">
+        <div class="bcard-icon ico-blue"><i class="fas fa-graduation-cap"></i></div>
+        <div class="bcard-pct">30%</div>
+        <div class="bcard-label">Education &amp; Supplies</div>
+        <div class="bcard-bar" style="background:#4F46E5;width:30%"></div>
+      </div>
+      <div class="bcard reveal d2">
+        <div class="bcard-icon ico-gold"><i class="fas fa-stethoscope"></i></div>
+        <div class="bcard-pct">25%</div>
+        <div class="bcard-label">Healthcare &amp; Medical</div>
+        <div class="bcard-bar" style="background:var(--gold);width:25%"></div>
+      </div>
+      <div class="bcard reveal d3">
+        <div class="bcard-icon ico-navy"><i class="fas fa-building"></i></div>
+        <div class="bcard-pct">10%</div>
+        <div class="bcard-label">Operations &amp; Admin</div>
+        <div class="bcard-bar" style="background:var(--navy);width:10%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DONATE ═══ -->
+<section id="donate">
+  <div class="wrap">
+    <div class="donate-wrap">
+      <div>
+        <span class="sec-eyebrow">Give today</span>
+        <h2 class="sec-title reveal" style="color:white">Your gift changes a child's life today</h2>
+        <div class="divider-bar reveal"></div>
+        <p class="sec-sub reveal" style="margin-top:20px">Every donation — however small — provides food, shelter, education, and medical care for a child who needs it most.</p>
+        <div class="donate-amounts reveal" style="margin-top:32px">
+          <a href="http://gofund.me/a344622b" target="_blank" class="donate-card"><div class="donate-card-amount">$50</div><div class="donate-card-desc">Feeds a child for one month</div><div class="donate-card-note">via GoFundMe &rarr;</div></a>
+          <a href="http://gofund.me/a344622b" target="_blank" class="donate-card"><div class="donate-card-amount">$100</div><div class="donate-card-desc">School supplies for a child</div><div class="donate-card-note">via GoFundMe &rarr;</div></a>
+          <a href="http://gofund.me/a344622b" target="_blank" class="donate-card"><div class="donate-card-amount">$250</div><div class="donate-card-desc">Medical care for 5 children</div><div class="donate-card-note">via GoFundMe &rarr;</div></a>
+          <a href="http://gofund.me/a344622b" target="_blank" class="donate-card"><div class="donate-card-amount">Any</div><div class="donate-card-desc">Support our operations</div><div class="donate-card-note">via GoFundMe &rarr;</div></a>
+        </div>
+        <a href="http://gofund.me/a344622b" target="_blank" class="btn-primary reveal" style="background:var(--gold)">Donate on GoFundMe &rarr;</a>
+      </div>
+      <div class="bank-box reveal">
+        <h3><i class="fas fa-university"></i> Bank Transfer Details</h3>
+        <div class="bank-row"><span class="bank-lbl">Bank</span><span class="bank-val">Centenary Bank — Bugiri Branch</span></div>
+        <div class="bank-row"><span class="bank-lbl">Account Name</span><span class="bank-val">God's Will Centre</span></div>
+        <div class="bank-row"><span class="bank-lbl">Account Number</span><span class="bank-val mono">3120474942425</span></div>
+        <div class="bank-row"><span class="bank-lbl">MTN Toll-Free</span><span class="bank-val">0800 200 555</span></div>
+        <div class="bank-row"><span class="bank-lbl">Airtel Toll-Free</span><span class="bank-val">0800 335 344</span></div>
+        <p class="bank-note">Please include your name and contact when transferring so we can acknowledge your generosity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OUTREACH ═══ -->
+<section id="outreach">
+  <div class="wrap">
+    <div class="outreach-grid">
+      <div>
+        <span class="sec-eyebrow reveal">Beyond our walls</span>
+        <h2 class="sec-title reveal">Community outreach</h2>
+        <div class="divider-bar reveal"></div>
+        <div class="outreach-text" style="margin-top:24px">
+          <p class="reveal">We believe every individual deserves to live with dignity and hope. Our Community Outreach program serves the most vulnerable — widows, the disabled, children from underprivileged families, and those struggling to survive.</p>
+          <p class="reveal">Through emotional support, practical assistance, and a listening ear, we empower people to overcome challenges, rebuild their lives, and walk into a brighter future.</p>
+        </div>
+        <a href="#contact" class="btn-teal reveal" style="margin-top:16px">Partner with us &rarr;</a>
+      </div>
+      <div class="outreach-img reveal">
+        <img src="images/WhatsApp Image 2025-10-05 at 20.35.19.jpeg" alt="Community outreach">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEW: MEET THE TEAM ═══ -->
+<section id="team">
+  <div class="wrap">
+    <div class="sec-header center">
+      <span class="sec-eyebrow reveal">The people behind the mission</span>
+      <h2 class="sec-title reveal">Meet our team</h2>
+      <div class="divider-bar reveal"></div>
+      <p class="sec-sub reveal" style="margin-top:16px">People give to people. Meet the dedicated individuals who pour everything into these children every single day.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-img"><img src="images/WhatsApp Image 2025-09-03 at 15.37.46 (2).jpeg" alt="Mwandha Shahid"></div>
+        <div class="team-body">
+          <div class="team-name">Mwandha Shahid</div>
+          <div class="team-role">Founder &amp; Executive Director</div>
+          <p class="team-bio">Mwandha founded God's Will Charity Centre in 2020 driven by deep faith and a vision to give every orphaned child a real home. She leads the centre with compassion and purpose.</p>
+        </div>
+      </div>
+      <div class="team-card reveal d1">
+        <div class="team-img"><img src="images/WhatsApp Image 2025-09-03 at 15.37.45 (2).jpeg" alt="Okoth Gerald"></div>
+        <div class="team-body">
+          <div class="team-name">Okoth Gerald</div>
+          <div class="team-role">Medical Partner &amp; Advisor</div>
+          <p class="team-bio">Gerald oversees all health and medical programs, ensuring every child receives timely, quality healthcare, proper nutrition, and emotional support year-round.</p>
+        </div>
+      </div>
+      <div class="team-card reveal d2">
+        <div class="team-img"><img src="images/WhatsApp Image 2025-10-05 at 20.12.20.jpeg" alt="House Parents Team"></div>
+        <div class="team-body">
+          <div class="team-name">Our House Parents</div>
+          <div class="team-role">Resident Family Caregivers</div>
+          <p class="team-bio">Our dedicated house parents live on-site and provide daily love, structure, and guidance — creating the genuine family atmosphere that every child deserves.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEW: PARTNERS ═══ -->
+<section id="partners">
+  <div class="wrap">
+    <div class="partners-lbl">Trusted and supported by communities across Uganda</div>
+    <div class="partners-row">
+      <div class="partner"><i class="fas fa-church"></i> Local Churches Network</div>
+      <div class="partner"><i class="fas fa-hospital"></i> Bugiri District Hospital</div>
+      <div class="partner"><i class="fas fa-school"></i> Bugiri Primary Schools</div>
+      <div class="partner"><i class="fas fa-hands-helping"></i> Community Volunteers</div>
+      <div class="partner"><i class="fas fa-hand-holding-heart"></i> GoFundMe Donors</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEW: LEGAL / REGISTRATION ═══ -->
+<section id="legal">
+  <div class="wrap legal-inner">
+    <div>
+      <div class="legal-lbl">Legal Registration &amp; Credentials</div>
+      <div class="legal-badges">
+        <div class="legal-badge"><i class="fas fa-certificate"></i><div><div class="legal-badge-lbl">Organisation Type</div><div class="legal-badge-val">Registered NGO — Republic of Uganda</div></div></div>
+        <div class="legal-badge"><i class="fas fa-map-marker-alt"></i><div><div class="legal-badge-lbl">Location</div><div class="legal-badge-val">Bugiri District, Eastern Uganda</div></div></div>
+        <div class="legal-badge"><i class="fas fa-calendar-check"></i><div><div class="legal-badge-lbl">Founded</div><div class="legal-badge-val">2020</div></div></div>
+      </div>
+    </div>
+    <div class="legal-verified"><i class="fas fa-shield-check"></i> Verified faith-based charity committed to full transparency, accountability, and child protection.</div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="sec-header center">
+      <span class="sec-eyebrow reveal">Stories</span>
+      <h2 class="sec-title reveal">Voices of hope</h2>
+      <div class="divider-bar reveal"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-mark">&ldquo;</div>
+        <p class="testi-text">My experience as the founder of God's Will Charity Centre has been life-changing. The love and resilience of these children inspires me every single day. I'm proud to walk with them toward a brighter future.</p>
+        <div class="testi-person">
+          <img class="testi-avatar" src="images/WhatsApp Image 2025-09-03 at 15.37.46 (2).jpeg" alt="Mwandha Shahid">
+          <div><div class="testi-name">Mwandha Shahid</div><div class="testi-role">Founder, God's Will Charity Centre</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal d1">
+        <div class="testi-mark">&ldquo;</div>
+        <p class="testi-text">The staff here go above and beyond for these children. It's not just about meeting basic needs — it's about creating a true home filled with love and genuine hope for the future.</p>
+        <div class="testi-person">
+          <img class="testi-avatar" src="images/WhatsApp Image 2025-09-03 at 15.37.45 (2).jpeg" alt="Okoth Gerald">
+          <div><div class="testi-name">Okoth Gerald</div><div class="testi-role">Medical Partner &amp; Advisor</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEW: NEWSLETTER ═══ -->
+<section id="newsletter">
+  <div class="wrap">
+    <div class="nl-box reveal">
+      <div>
+        <span class="sec-eyebrow">Stay connected</span>
+        <h2 class="sec-title" style="font-size:clamp(1.4rem,2.5vw,2rem);margin-top:8px">Get monthly updates on the children you support</h2>
+        <p style="margin-top:12px">Stories, photos, and impact reports straight to your inbox. No spam, ever. Unsubscribe anytime.</p>
+      </div>
+      <div>
+        <p style="font-weight:600;color:var(--navy);font-size:.95rem;margin-bottom:4px">Join 200+ supporters already receiving updates</p>
+        <div class="nl-form">
+          <input type="email" id="nlEmail" placeholder="Your email address">
+          <button class="btn-teal" onclick="handleNewsletter()" style="white-space:nowrap">Subscribe &rarr;</button>
+        </div>
+        <p class="nl-note">We respect your privacy. Your email is never shared.</p>
+        <p class="nl-success" id="nlSuccess">✓ Thank you! Your first update is on its way soon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-header center" style="margin-bottom:40px">
+      <span class="sec-eyebrow">Our moments</span>
+      <h2 class="sec-title reveal">Life at God's Will</h2>
+      <div class="divider-bar reveal"></div>
+    </div>
+
+    <!-- CINEMATIC SLIDER -->
+    <div class="slider-wrap reveal" id="sliderWrap">
+      <div class="slides" id="slides">
+
+        <div class="slide">
+          <img class="slide-img" src="images/WhatsApp Image 2025-10-05 at 20.09.44.jpeg" alt="A place to call home">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <div class="slide-tag">Home Life</div>
+            <div class="slide-title">A place to call home</div>
+            <p class="slide-desc">Every child at God's Will Charity Centre is welcomed into a warm, loving family environment in the heart of Bugiri, Uganda.</p>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img class="slide-img" src="images/WhatsApp Image 2025-10-05 at 13.31.16.jpeg" alt="Education">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <div class="slide-tag">Education</div>
+            <div class="slide-title">Every child in school, every child thriving</div>
+            <p class="slide-desc">We cover tuition, books, uniforms, and tutoring — because education is the most powerful gift we can give.</p>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img class="slide-img" src="images/WhatsApp Image 2025-10-05 at 13.31.18.jpeg" alt="Healthcare">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <div class="slide-tag">Healthcare</div>
+            <div class="slide-title">Healthy children, hopeful futures</div>
+            <p class="slide-desc">Regular medical check-ups, vaccinations, and nutritional care keep every child strong and ready to face the world.</p>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img class="slide-img" src="images/WhatsApp Image 2025-07-05 at 18.55.25.jpeg" alt="Family Living">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <div class="slide-tag">Family</div>
+            <div class="slide-title">Not a dormitory — a real family</div>
+            <p class="slide-desc">Our house parents live on-site, providing daily love, structure, and the individual attention every child deserves.</p>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img class="slide-img" src="images/WhatsApp Image 2025-10-05 at 20.12.20.jpeg" alt="Our Children">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <div class="slide-tag">Our Children</div>
+            <div class="slide-title">35+ faces, 35+ stories of hope</div>
+            <p class="slide-desc">Each child carries a unique story. Together, they are building a future that shines with possibility and joy.</p>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img class="slide-img" src="images/WhatsApp Image 2025-10-05 at 20.35.19.jpeg" alt="Community Outreach">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <div class="slide-tag">Outreach</div>
+            <div class="slide-title">Reaching beyond our walls</div>
+            <p class="slide-desc">Our community outreach serves widows, the disabled, and vulnerable families across Bugiri with love and practical support.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="slider-btn slider-prev" id="sliderPrev" aria-label="Previous photo">&#8249;</button>
+      <button class="slider-btn slider-next" id="sliderNext" aria-label="Next photo">&#8250;</button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <div class="slider-counter" id="sliderCounter">1 / 6</div>
+    </div>
+
+    <!-- THUMBNAILS -->
+    <div class="slider-thumbs" id="sliderThumbs">
+      <div class="sthumb active" data-i="0"><img src="images/WhatsApp Image 2025-10-05 at 20.09.44.jpeg" alt="Home Life"></div>
+      <div class="sthumb" data-i="1"><img src="images/WhatsApp Image 2025-10-05 at 13.31.16.jpeg" alt="Education"></div>
+      <div class="sthumb" data-i="2"><img src="images/WhatsApp Image 2025-10-05 at 13.31.18.jpeg" alt="Healthcare"></div>
+      <div class="sthumb" data-i="3"><img src="images/WhatsApp Image 2025-07-05 at 18.55.25.jpeg" alt="Family"></div>
+      <div class="sthumb" data-i="4"><img src="images/WhatsApp Image 2025-10-05 at 20.12.20.jpeg" alt="Children"></div>
+      <div class="sthumb" data-i="5"><img src="images/WhatsApp Image 2025-10-05 at 20.35.19.jpeg" alt="Outreach"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <span class="sec-eyebrow reveal">Get in touch</span>
+        <h2 class="sec-title reveal">Let's talk about how you can help</h2>
+        <div class="divider-bar reveal"></div>
+        <p class="reveal" style="margin-top:20px;margin-bottom:40px">Whether you want to donate, volunteer, partner, or simply learn more — we'd love to hear from you.</p>
+        <div class="contact-info-item reveal"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div><div class="contact-info-lbl">Location</div><div class="contact-info-val">Bugiri District, Eastern Uganda</div></div></div>
+        <div class="contact-info-item reveal"><div class="contact-icon"><i class="fab fa-whatsapp"></i></div><div><div class="contact-info-lbl">Phone / WhatsApp</div><div class="contact-info-val">+256 XXX XXX XXX</div></div></div>
+        <div class="contact-info-item reveal"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><div class="contact-info-lbl">Email</div><div class="contact-info-val">info@godswillcharitycentre.org</div></div></div>
+        <div class="contact-info-item reveal"><div class="contact-icon"><i class="fab fa-facebook-f"></i></div><div><div class="contact-info-lbl">Facebook</div><div class="contact-info-val">God's Will Charity Centre</div></div></div>
+      </div>
+      <div class="contact-form reveal">
+        <h3 style="color:var(--navy);margin-bottom:24px">Send us a message</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First name</label><input id="cfFirst" type="text" placeholder="Jane"></div>
+          <div class="form-group"><label>Last name</label><input id="cfLast" type="text" placeholder="Doe"></div>
+        </div>
+        <div class="form-group"><label>Email address</label><input id="cfEmail" type="email" placeholder="jane@example.com"></div>
+        <div class="form-group">
+          <label>I want to…</label>
+          <select id="cfSubject">
+            <option value="">Select a topic</option>
+            <option>Make a donation</option>
+            <option>Volunteer</option>
+            <option>Partner with you</option>
+            <option>Learn more</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea id="cfMessage" placeholder="Tell us how you'd like to help or what you'd like to know…"></textarea></div>
+        <button class="btn-primary form-submit" onclick="handleForm()">Send Message &rarr;</button>
+        <p class="form-success" id="formSuccess">✓ Message sent! We'll respond within 24 hours. Thank you 💙</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="nav-logo-mark" style="width:44px;height:44px;background:var(--gold);font-size:.9rem">GW</div>
+        <div class="footer-brand-name">God's Will Charity Centre</div>
+        <p class="footer-brand-desc">A faith-based home for orphaned and vulnerable children in Bugiri, Uganda — built on love, sustained by your generosity.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/256000000000" class="footer-social" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Navigate</div>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#outreach">Community Outreach</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Get Involved</div>
+        <ul>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="#contact">Volunteer</a></li>
+          <li><a href="#contact">Partner With Us</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+          <li><a href="http://gofund.me/a344622b" target="_blank">GoFundMe Campaign</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a href="#">Bugiri District, Uganda</a></li>
+          <li><a href="#">+256 XXX XXX XXX</a></li>
+          <li><a href="#">info@godswillcharitycentre.org</a></li>
+          <li><a href="#">Centenary Bank, Bugiri</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 God's Will Charity Centre. All rights reserved.</span>
+      <span>Made with <span style="color:var(--gold)">&#9829;</span> for the children of Uganda</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ CHATBOT ═══ -->
+<button class="chat-fab" id="chatFab"><i class="fas fa-comment-heart"></i></button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="chat-head-info">
+      <h4>Hope — Our Assistant</h4>
+      <div class="chat-online">Online now</div>
+    </div>
+    <button class="chat-close-btn" id="chatClose">&times;</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="chat-msg bot">Hello! 👋 I'm Hope. How can I help you support God's Will Charity Centre today?</div>
+  </div>
+  <div class="chat-chips" id="chatChips">
+    <button class="chip" data-q="How can I donate?">Donate</button>
+    <button class="chip" data-q="Tell me about your programs">Programs</button>
+    <button class="chip" data-q="How do I volunteer?">Volunteer</button>
+    <button class="chip" data-q="Where are you located?">Location</button>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Type a message…">
+    <button class="chat-send-btn" id="chatSend"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script>
+/* NAV MOBILE */
+document.getElementById('navToggle').addEventListener('click', () =>
+  document.getElementById('navMobile').classList.toggle('open'));
+document.querySelectorAll('#navMobile a').forEach(a =>
+  a.addEventListener('click', () => document.getElementById('navMobile').classList.remove('open')));
+
+/* SCROLL REVEAL */
+const observer = new IntersectionObserver(entries =>
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }}),
+  {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* FUND BAR ANIMATE */
+const fundFill = document.getElementById('fundFill');
+const fundObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ setTimeout(()=>{ fundFill.style.width='32%'; },300); fundObs.unobserve(e.target); }});
+}, {threshold:0.3});
+if(fundFill) fundObs.observe(fundFill);
+
+/* STICKY BAR */
+window.addEventListener('scroll', () =>
+  document.getElementById('stickyBar').classList.toggle('show', window.scrollY > 600),
+  {passive:true});
+
+/* NAV ACTIVE HIGHLIGHT */
+const secs = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if(window.scrollY >= s.offsetTop - 90) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+cur));
+}, {passive:true});
+
+/* ═══════════════════════════════════════
+   BACKEND CONFIG
+═══════════════════════════════════════ */
+const SB_URL  = 'https://ueolugkzzzshqppehqds.supabase.co';
+const SB_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVlb2x1Z2t6enpzaHFwcGVocWRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEzMDIyODUsImV4cCI6MjA5Njg3ODI4NX0.TfEGw_g65KZkcGjAmuRNT73HEKgVLqf-XXC2SHNKssY';
+const FS_URL  = 'https://formspree.io/f/mjgdpopk';
+
+/* Supabase insert helper */
+async function sbInsert(table, data) {
+  const res = await fetch(`${SB_URL}/rest/v1/${table}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SB_KEY,
+      'Authorization': `Bearer ${SB_KEY}`,
+      'Prefer': 'return=minimal'
+    },
+    body: JSON.stringify(data)
+  });
+  return res.ok;
+}
+
+/* Formspree email alert helper */
+async function fsAlert(data) {
+  await fetch(FS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  });
+}
+
+/* ═══════════════════════════════════════
+   NEWSLETTER
+═══════════════════════════════════════ */
+async function handleNewsletter() {
+  const email = document.getElementById('nlEmail').value.trim();
+  if(!email || !email.includes('@')){ alert('Please enter a valid email address.'); return; }
+  const btn = document.querySelector('#newsletter .btn-teal');
+  btn.textContent = 'Saving…';
+  btn.disabled = true;
+
+  const [dbOk] = await Promise.all([
+    sbInsert('newsletter_subscribers', { email, subscribed_at: new Date().toISOString() }),
+    fsAlert({ _subject: '💌 New Newsletter Subscriber — God\'s Will', email, source: 'Newsletter form' })
+  ]);
+
+  document.getElementById('nlSuccess').style.display = 'block';
+  document.getElementById('nlEmail').value = '';
+  btn.textContent = 'Subscribe →';
+  btn.disabled = false;
+}
+
+/* ═══════════════════════════════════════
+   CONTACT FORM
+═══════════════════════════════════════ */
+async function handleForm() {
+  const first   = document.getElementById('cfFirst').value.trim();
+  const last    = document.getElementById('cfLast').value.trim();
+  const email   = document.getElementById('cfEmail').value.trim();
+  const subject = document.getElementById('cfSubject').value;
+  const message = document.getElementById('cfMessage').value.trim();
+
+  if(!first || !email || !message){ alert('Please fill in your name, email, and message.'); return; }
+
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+
+  await Promise.all([
+    sbInsert('contact_submissions', {
+      first_name: first, last_name: last,
+      email, subject, message,
+      submitted_at: new Date().toISOString()
+    }),
+    fsAlert({
+      _subject: `📬 New Contact: ${subject || 'General'} — ${first} ${last}`,
+      name: `${first} ${last}`, email, subject, message
+    })
+  ]);
+
+  document.getElementById('formSuccess').style.display = 'block';
+  ['cfFirst','cfLast','cfEmail','cfMessage'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('cfSubject').selectedIndex = 0;
+  btn.textContent = 'Send Message →';
+  btn.disabled = false;
+}
+
+/* ═══════════════════════════════════════
+   AI CHATBOT — powered by Claude
+═══════════════════════════════════════ */
+const SYSTEM_PROMPT = `You are Hope, the friendly AI assistant for God's Will Charity Centre — a faith-based orphanage in Bugiri District, Eastern Uganda, founded in 2020 by Mwandha Shahid.
+
+Key facts you know:
+- We care for 35+ orphaned and vulnerable children aged infant to teenager
+- 3 programs: Education Support (tuition, books, uniforms, tutoring), Healthcare Services (check-ups, vaccines, nutrition, mental health), Family Living (house parents, real home environment)
+- Community outreach: serves widows, disabled, and vulnerable families in Bugiri
+- GoFundMe: gofund.me/a344622b
+- Bank: Centenary Bank Bugiri, Account: God's Will Centre, Number: 3120474942425
+- MTN toll-free: 0800 200 555, Airtel: 0800 335 344
+- WhatsApp/Phone: +256 XXX XXX XXX
+- Email: info@godswillcharitycentre.org
+- Facebook: God's Will Charity Centre
+- 2025 fundraising goal: $10,000 (currently at $3,200)
+
+Be warm, concise, and helpful. Keep replies under 80 words. Use simple language. End with a gentle call to action when relevant. Do not make up information.`;
+
+let chatHistory = [];
+
+const chatFab   = document.getElementById('chatFab');
+const chatPanel = document.getElementById('chatPanel');
+chatFab.addEventListener('click', () => chatPanel.classList.toggle('open'));
+document.getElementById('chatClose').addEventListener('click', () => chatPanel.classList.remove('open'));
+
+function addMsg(text, who) {
+  const msgs = document.getElementById('chatMsgs');
+  const d = document.createElement('div');
+  d.className = 'chat-msg ' + who;
+  d.style.whiteSpace = 'pre-wrap';
+  d.textContent = text;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+
+function addTyping() {
+  const msgs = document.getElementById('chatMsgs');
+  const d = document.createElement('div');
+  d.className = 'chat-msg bot';
+  d.innerHTML = '<span style="opacity:.5;font-style:italic">Hope is typing…</span>';
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+
+async function handleChat(q) {
+  if(!q.trim()) return;
+  addMsg(q, 'user');
+  document.getElementById('chatChips').style.display = 'none';
+  document.getElementById('chatInput').value = '';
+  document.getElementById('chatSend').disabled = true;
+
+  chatHistory.push({ role: 'user', content: q });
+  const typing = addTyping();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 300,
+        system: SYSTEM_PROMPT,
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || "Thank you for reaching out! Please use the Contact form and our team will respond within 24 hours. 💙";
+    typing.remove();
+    addMsg(reply, 'bot');
+    chatHistory.push({ role: 'assistant', content: reply });
+
+    /* Store chat in Supabase */
+    sbInsert('chat_logs', {
+      user_message: q, bot_reply: reply,
+      logged_at: new Date().toISOString()
+    });
+  } catch(e) {
+    typing.remove();
+    addMsg("I'm having a small connection issue. Please use the Contact form or WhatsApp us directly — we'd love to hear from you! 💙", 'bot');
+  }
+  document.getElementById('chatSend').disabled = false;
+}
+
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => handleChat(c.dataset.q)));
+document.getElementById('chatSend').addEventListener('click', () => {
+  handleChat(document.getElementById('chatInput').value.trim());
+});
+document.getElementById('chatInput').addEventListener('keydown', e => {
+  if(e.key === 'Enter') handleChat(document.getElementById('chatInput').value.trim());
+});
+
+/* CINEMATIC SLIDER */
+(function(){
+  const total = 6;
+  let cur = 0, autoT, touchX = 0;
+  const slidesEl = document.getElementById('slides');
+  const dotsEl = document.getElementById('sliderDots');
+  const counter = document.getElementById('sliderCounter');
+  const thumbsAll = document.querySelectorAll('.sthumb');
+  const dots = [];
+
+  for(let i=0;i<total;i++){
+    const d = document.createElement('button');
+    d.className='sdot'+(i===0?' active':'');
+    d.setAttribute('aria-label','Slide '+(i+1));
+    d.onclick=()=>goTo(i);
+    dotsEl.appendChild(d);
+    dots.push(d);
+  }
+
+  function goTo(n){
+    cur=(n+total)%total;
+    slidesEl.style.transform='translateX(-'+(cur*100)+'%)';
+    counter.textContent=(cur+1)+' / '+total;
+    dots.forEach((d,i)=>d.classList.toggle('active',i===cur));
+    thumbsAll.forEach((t,i)=>t.classList.toggle('active',i===cur));
+    resetAuto();
+  }
+
+  document.getElementById('sliderPrev').onclick=()=>goTo(cur-1);
+  document.getElementById('sliderNext').onclick=()=>goTo(cur+1);
+  thumbsAll.forEach(t=>t.addEventListener('click',()=>goTo(+t.dataset.i)));
+
+  const wrap=document.getElementById('sliderWrap');
+  wrap.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;},{passive:true});
+  wrap.addEventListener('touchend',e=>{const d=touchX-e.changedTouches[0].clientX;if(Math.abs(d)>40)goTo(d>0?cur+1:cur-1);});
+  wrap.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')goTo(cur-1);if(e.key==='ArrowRight')goTo(cur+1);});
+
+  function resetAuto(){clearInterval(autoT);autoT=setInterval(()=>goTo(cur+1),5000);}
+  resetAuto();
+})();
+</script>
+</body>
+</html>
